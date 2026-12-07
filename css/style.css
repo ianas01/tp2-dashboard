@@ -44,3 +44,7 @@ input:focus{
     border-color: blue;
     outline: none;
 }
+
+input[aria-invalid="true"]{
+    border-color: red;
+}
