@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Dashboard</title>
+        <link rel="stylesheet" href="css/style.css">
+        <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+        <script src="js/dashboard.js" defer></script>
+    </head>
+    
+    <body>
+
+        <header>
+            <h1>Dashboard</h1>
+            <a href="login.html">Déconnexion</a>
+        </header>
+
+        <nav>
+
+        </nav>
+
+        <main>
+            <section class="cartes-stats">
+                <article class="carte">
+                    <h2>Étudiants</h2>
+                    <p class="valeur">124</p>
+                </article>
+
+                <article class="carte">
+                    <h2>Présence</h2>
+                    <p class="valeur">92%</p>
+                </article>
+
+                <article class="carte">
+                    <h2>Moyenne</h2>
+                    <p class="valeur">13,4</p>
+                </article>
+
+                <article class="carte">
+                    <h2>TP rendus</h2>
+                    <p class="valeur">87%</p>
+                </article>
+            </section>
+
+
+            <section class="cartes-graphiques">
+    <article class="carte-graphique">
+        <h2>Inscriptions par mois</h2>
+        <div class="graphique">
+            <canvas id="graph-inscriptions"></canvas>
+        </div>
+    </article>
+
+    <article class="carte-graphique">
+        <h2>Répartition par filière</h2>
+        <div class="graphique">
+            <canvas id="graph-filieres"></canvas>
+        </div>
+    </article>
+</section>
+
+
+            <section>
+                
+                    <table title="dernieres-inscriptions">
+                        <caption>dernieres inscriptions</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col" >Nom et Prénom</th>
+                                <th scope="col" >Filiere</th>
+                                <th scope="col" >Date</th>
+                                <th scope="col" >Statut</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+    <tr>
+        <td>Anas Bounouh</td>
+        <td>DMN</td>
+        <td>2026</td>
+        <td>Inscrit</td>
+    </tr>
+    <tr>
+        <td>Salma Benali</td>
+        <td>DMN</td>
+        <td>2026</td>
+        <td>Inscrit</td>
+    </tr>
+    <tr>
+        <td>Youssef El Idrissi</td>
+        <td>Génie Informatique</td>
+        <td>2026</td>
+        <td>En attente</td>
+    </tr>
+    <tr>
+        <td>Kenza Tahiri</td>
+        <td>DMN</td>
+        <td>2026</td>
+        <td>Inscrit</td>
+    </tr>
+    <tr>
+        <td>Omar Alaoui</td>
+        <td>Réseaux</td>
+        <td>2026</td>
+        <td>En attente</td>
+    </tr>
+</tbody>
+                    </table>
+                
+            </section>
+        </main>
+
+    </body>
+
+</html>

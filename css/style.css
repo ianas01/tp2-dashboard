@@ -1,3 +1,158 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+:root {
+    --couleur-fond: #f4f6f8;
+    --couleur-surface: #ffffff;
+    --couleur-texte: #1f2933;
+    --couleur-texte-secondaire: #52606d;
+    --couleur-principale: #1d4ed8;
+    --couleur-bordure: #d9e2ec;
+    --couleur-erreur: #dc2626;
+
+    --espace-xs: 0.5rem;
+    --espace-sm: 1rem;
+    --espace-md: 1.5rem;
+    --espace-lg: 2rem;
+
+    --rayon: 0.5rem;
+}
+
+body {
+    margin: 0;
+    padding: var(--espace-sm);
+    font-family: system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main";
+    gap: var(--espace-sm);
+}
+
+header {
+    grid-area: header;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: var(--espace-sm) var(--espace-md);
+}
+
+nav {
+    grid-area: nav;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-xs);
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: var(--espace-sm);
+}
+
+main {
+    grid-area: main;
+}
+
+.cartes-stats,
+.cartes-graphiques {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--espace-sm);
+    margin-bottom: var(--espace-md);
+}
+
+.carte,
+.carte-graphique {
+    background-color: var(--couleur-surface);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    padding: var(--espace-md);
+}
+
+.erreur {
+    color: var(--couleur-erreur);
+    font-size: small;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    width: 100%;
+    margin: 40px auto;
+    gap: var(--espace-sm);
+}
+
+input {
+    padding: var(--espace-xs);
+    border: 1px solid var(--couleur-bordure);
+    border-radius: var(--rayon);
+    font-size: inherit;
+}
+
+input:focus {
+    border-color: var(--couleur-principale);
+    outline: none;
+}
+
+input[aria-invalid="true"] {
+    border-color: var(--couleur-erreur);
+}
+
+button {
+    font-size: inherit;
+    padding: var(--espace-xs) var(--espace-sm);
+    cursor: pointer;
+    background-color: var(--couleur-principale);
+    color: var(--couleur-surface);
+    border: none;
+    border-radius: var(--rayon);
+}
+
+button:hover {
+    background-color: #1e40af;
+}
+
+@media (min-width: 768px) {
+    body {
+        padding: var(--espace-md);
+    }
+
+    .cartes-stats,
+    .cartes-graphiques {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        grid-template-columns: 220px 1fr;
+        grid-template-areas:
+            "header header"
+            "nav main";
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .cartes-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+/*
 *{
     box-sizing: border-box;
 }
@@ -40,6 +195,7 @@ button:hover{
     color: red;
     background-color: #1d4ed8;
 }
+
 input:focus{
     border-color: blue;
     outline: none;
@@ -48,3 +204,53 @@ input:focus{
 input[aria-invalid="true"]{
     border-color: red;
 }
+
+body {
+    margin: 0;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+        "header"
+        "nav"
+        "main";
+}
+
+header {
+    grid-area: header;
+}
+
+nav {
+    grid-area: nav;
+}
+
+main {
+    grid-area: main;
+}
+
+.cartes-stats,
+.cartes-graphiques {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+@media (min-width: 768px) {
+    .cartes-stats,
+    .cartes-graphiques {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    body {
+        grid-template-columns: 220px 1fr;
+        grid-template-areas:
+            "header header"
+            "nav main";
+    }
+
+    .cartes-stats {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+*/

@@ -54,7 +54,7 @@ form.addEventListener("submit", (event) => {
         }
     }
 if(estValide){
-    
+       window.location.href = "dashboard.html"
 }
 })
 
