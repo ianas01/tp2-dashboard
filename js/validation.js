@@ -1,62 +1,75 @@
-const form = document.querySelector("#connexion, #inscription");
-const nom = document.getElementById("nom");
-const email = document.getElementById("email");
-const regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const motDePasse = document.getElementById("password");
-const confirmationPassword = document.getElementById("confirmation-password");
+const form = document.querySelector("form");
+const nom = document.querySelector("#nom");
+const email = document.querySelector("#email");
+const password = document.querySelector("#password");
+const confirmPassword = document.querySelector("#confirmation-password");
 
+const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-function verifier(champ, message) {
-document.querySelector(`#err-${champ.id}`).textContent = message;
-champ.setAttribute("aria-invalid", message ? "true" : "false");
-return message === "";
-}
-
-if(form){
-form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    let estValide = true;
-   if (nom) {
-            if (nom.value.trim().length < 2) {
-                verifier(nom, "Le nom doit contenir au moins 2 caractères");
-                estValide = false;
-            } else {
-                verifier(nom, "");
-            }
-        }
-
-    if (email) {
-            if (regex.test(email.value.trim())) {
-                verifier(email, "");
-            } else {
-                verifier(email, "Adresse e-mail invalide");
-                estValide = false;
-            }
-        }
-
-    if(motDePasse){
-        if(motDePasse.value.length < 8 || !/\d/.test(motDePasse.value)){
-            verifier(motDePasse, "8 caractères minimum, dont un chiffre");
-            estValide = false;
-        }
-        else{
-            verifier(motDePasse, "");
-        }
-    }    
-
-    if(confirmationPassword){
-        if(confirmationPassword.value !== motDePasse.value){
-            verifier(confirmationPassword, "Les mots de passe ne correspondent pas" );
-            estValide = false;
-        } 
-        else{
-            verifier(confirmationPassword, "");
-        }
+function afficherErreur(champ, message) {
+    let span = champ.nextElementSibling;
+    if (!span || !span.classList.contains("erreur")) {
+        span = document.createElement("span");
+        span.className = "erreur";
+        champ.insertAdjacentElement("afterend", span);
     }
-if(estValide){
-       window.location.href = "dashboard.html"
+    span.textContent = message;
+    champ.setAttribute("aria-invalid", message ? "true" : "false");
 }
-})
 
+function verifierChamp(champ) {
+    const val = champ.value.trim();
 
+    if (val === "") {
+        afficherErreur(champ, "Ce champ est obligatoire.");
+        return false;
+    }
+
+    if (champ === nom && val.length < 2) {
+        afficherErreur(champ, "Le nom doit contenir au moins 2 caractères.");
+        return false;
+    }
+
+    if (champ === email && !regexEmail.test(val)) {
+        afficherErreur(champ, "Adresse email invalide.");
+        return false;
+    }
+
+    if (champ === password && val.length < 6) {
+        afficherErreur(champ, "6 caractères minimum.");
+        return false;
+    }
+
+    if (champ === confirmPassword && password && val !== password.value.trim()) {
+        afficherErreur(champ, "Les mots de passe ne correspondent pas.");
+        return false;
+    }
+
+    afficherErreur(champ, "");
+    return true;
+}
+
+if (form) {
+    const champs = [nom, email, password, confirmPassword].filter(Boolean);
+
+    champs.forEach((champ) => {
+        champ.addEventListener("blur", () => {
+            verifierChamp(champ);
+        });
+    });
+
+    form.addEventListener("submit", (e) => {
+        e.preventDefault();
+
+        let ok = true;
+        for (const champ of champs) {
+            if (!verifierChamp(champ)) {
+                ok = false;
+            }
+        }
+
+        if (ok) {
+            window.location.href = "dashboard.html";
+        }
+    });
 }
